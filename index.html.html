@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Area Riservata Semplificata</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f2f5; padding: 20px; display: flex; justify-content: center; }
+        .box { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 100%; max-width: 600px; }
+        input[type="password"] { width: 95%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; }
+        button { background: #2563eb; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #1d4ed8; }
+        .error { color: red; font-weight: bold; margin-top: 10px; display: none; }
+        .success { color: green; font-weight: bold; margin-top: 10px; display: none; }
+        .sezione { background: #f8fafc; padding: 15px; border-radius: 6px; margin-top: 15px; border-left: 4px solid #2563eb; }
+        .griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        .card-item { background: white; padding: 10px; border: 1px solid #ddd; border-radius: 4px; text-align: center; }
+        img, video { width: 100%; height: auto; max-height: 150px; object-fit: cover; border-radius: 4px; }
+        /* Gestione schermate */
+        #schermata-login { display: block; text-align: center; }
+        #schermata-sito { display: none; }
+        #pannello-password { display: none; background: #e2e8f0; padding: 15px; border-radius: 6px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <!-- 1. SCHERMATA LOGIN -->
+        <div id="schermata-login">
+            <h2>🔑 Accesso Richiesto</h2>
+            <p>Inserisci la password per sbloccare i tuoi file.</p>
+            <input type="password" id="input-pass" placeholder="Scrivi la password qui...">
+            <br>
+            <button onclick="validaAccesso()">ENTRA NEL SITO</button>
+            <p id="errore-login" class="error">❌ Password errata! Riprova.</p>
+        </div>
+
+        <!-- 2. CONTENUTO DEL SITO -->
+        <div id="schermata-sito">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2>📁 Il Mio Archivio Privato</h2>
+                <div>
+                    <button onclick="mostraPannelloPass()" style="background: #64748b; font-size: 12px;">Cambia Password</button>
+                    <button onclick="chiudiSessione()" style="background: #dc2626; font-size: 12px;">Esci</button>
+                </div>
+            </div>
+
+            <!-- CAMBIO PASSWORD -->
+            <div id="pannello-password">
+                <h4>Modifica Password</h4>
+                <input type="password" id="pass-vecchia" placeholder="Password attuale">
+                <input type="password" id="pass-nuova" placeholder="Nuova password">
+                <br>
+                <button onclick="salvaNuovaPass()" style="background: #10b981;">Salva Nuova Password</button>
+                <p id="errore-cambio" class="error"></p>
+                <p id="successo-cambio" class="success">✅ Password modificata con successo!</p>
+            </div>
+
+            <!-- SEZIONE DOCUMENTI -->
+            <div class="sezione">
+                <h3>📄 Documenti Personali</h3>
+                <div class="griglia">
+                    <div class="card-item">
+                        <p>Esempio_Documento.pdf</p>
+                        <a href="https://w3.org" target="_blank">Apri PDF</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEZIONE FOTO -->
+            <div class="sezione">
+                <h3>📷 Foto</h3>
+                <h4>↳ Sottocategoria: Viaggi</h4>
+                <div class="griglia">
+                    <div class="card-item">
+                        <img src="https://picsum.photos" alt="Mare">
+                        <p>Mare.jpg</p>
+                    </div>
+                </div>
+                <h4>↳ Sottocategoria: Famiglia</h4>
+                <div class="griglia">
+                    <div class="card-item">
+                        <img src="https://picsum.photos" alt="Montagna">
+                        <p>Casa.jpg</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEZIONE VIDEO -->
+            <div class="sezione">
+                <h3>🎥 Video</h3>
+                <h4>↳ Sottocategoria: Ricordi</h4>
+                <div class="griglia">
+                    <div class="card-item">
+                        <video controls><source src="https://googleapis.com" type="video/mp4"></video>
+                        <p>Video_Natura.mp4</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEZIONE LINK -->
+            <div class="sezione">
+                <h3>🔗 Link Utili</h3>
+                <h4>↳ Sottocategoria: Preferiti</h4>
+                <div class="griglia">
+                    <div class="card-item">
+                        <p>Google</p>
+                        <a href="https://google.com" target="_blank">Vai al sito</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Questa è l'unica password iniziale valida
+        let passwordSegreta = "12345";
+
+        function validaAccesso() {
+            const digitata = document.getElementById("input-pass").value;
+            const errore = document.getElementById("errore-login");
+            
+            if (digitata === passwordSegreta) {
+                // Nascondi login e mostra sito
+                document.getElementById("schermata-login").style.display = "none";
+                document.getElementById("schermata-sito").style.display = "block";
+                errore.style.display = "none";
+            } else {
+                // Mostra errore grafico
+                errore.style.display = "block";
+                document.getElementById("input-pass").value = "";
+            }
+        }
+
+        function chiudiSessione() {
+            // Torna al login svuotando tutto
+            document.getElementById("schermata-login").style.display = "block";
+            document.getElementById("schermata-sito").style.display = "none";
+            document.getElementById("pannello-password").style.display = "none";
+            document.getElementById("input-pass").value = "";
+        }
+
+        function mostraPannelloPass() {
+            const p = document.getElementById("pannello-password");
+            p.style.display = (p.style.display === "block") ? "none" : "block";
+            document.getElementById("errore-cambio").style.display = "none";
+            document.getElementById("successo-cambio").style.display = "none";
+        }
+
+        function salvaNuovaPass() {
+            const vecchia = document.getElementById("pass-vecchia").value;
+            const nuova = document.getElementById("pass-nuova").value;
+            const err = document.getElementById("errore-cambio");
+            const succ = document.getElementById("successo-cambio");
+
+            if (vecchia !== passwordSegreta) {
+                err.textContent = "❌ La password attuale non è corretta.";
+                err.style.display = "block";
+                succ.style.display = "none";
+                return;
+            }
+
+            if (nuova.trim() === "") {
+                err.textContent = "❌ La nuova password non può essere vuota.";
+                err.style.display = "block";
+                succ.style.display = "none";
+                return;
+            }
+
+            // Sovrascrive la vecchia password con la nuova
+            passwordSegreta = nuova;
+            succ.style.display = "block";
+            err.style.display = "none";
+            
+            document.getElementById("pass-vecchia").value = "";
+            document.getElementById("pass-nuova").value = "";
+        }
+    </script>
+</body>
+</html>
